@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Smart Homework Drop Box</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen">
+    
+    <nav class="bg-indigo-600 text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+            👨‍🎓 Student Dashboard
+        </h1>
+        <div class="flex items-center gap-4">
+            <span class="text-sm">สวัสดี, นักเรียน</span>
+            <button onclick="window.logoutUser()" class="bg-indigo-800 hover:bg-indigo-900 px-4 py-2 rounded-lg text-sm font-medium transition">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl mt-4">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- การ์ดจำลอง IoT -->
+            <div class="md:col-span-1">
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg text-white border border-slate-700 text-center">
+                    <div class="w-20 h-20 bg-indigo-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                    </div>
+                    <h2 class="text-lg font-bold mb-2 text-indigo-300">IoT Simulator</h2>
+                    <p class="text-sm text-slate-400 mb-6">จำลองการหย่อนสมุดการบ้านของคุณหน้าตู้</p>
+                    
+                    <button onclick="studentSimulateDrop()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-4 px-4 rounded-xl transition-all duration-300 shadow-lg hover:shadow-indigo-500/50">
+                        หย่อนสมุดการบ้าน
+                    </button>
+                </div>
+            </div>
+
+            <!-- ประวัติการส่งงาน -->
+            <div class="md:col-span-2">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-full">
+                    <h2 class="text-lg font-bold mb-6 text-slate-800 border-b pb-2 border-slate-100">ประวัติการส่งงานของคุณ</h2>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+                        <table class="w-full text-left text-sm text-slate-600 whitespace-nowrap">
+                            <thead class="bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4 border-b border-slate-200">ภาระงานที่ส่ง</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">เวลาที่ส่ง</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-table-body" class="divide-y divide-slate-100 bg-white">
+                                <!-- เรนเดอร์ด้วย app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- โหลดสคริปต์หลัก -->
+    <script type="module" src="app.js"></script>
+    <script>
+        // บอกให้ app.js รู้ว่าหน้านี้คือ Student
+        window.PAGE_TYPE = "student";
+    </script>
+</body>
+</html>

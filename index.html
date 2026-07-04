@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Homework Drop Box</title>
+    <!-- โหลด Tailwind CSS ผ่าน CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- โหลด Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- ลิงก์ไฟล์ CSS ภายนอก -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen">
+
+    <!-- Navbar สไตล์ Dark mode -->
+    <nav class="bg-slate-900 text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+            📦 Smart Homework Drop Box
+        </h1>
+        <!-- ไฟสถานะกระพริบแสดงความเรียลไทม์ -->
+        <div class="flex items-center space-x-2 bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+            <span class="relative flex h-3 w-3">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+            </span>
+            <span class="text-sm font-medium text-green-400">Real-time Connected</span>
+        </div>
+    </nav>
+
+    <!-- Main Container แบบ Grid Layout -->
+    <div class="container mx-auto p-4 md:p-6 lg:p-8 max-w-7xl mt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- ฝั่งซ้าย (Sidebar) กินพื้นที่ 4 คอลัมน์ -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- 1. ฟอร์มฝั่งคุณครู -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-700 flex items-center border-b pb-2 border-indigo-50">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+                        Teacher Control : สั่งการบ้าน
+                    </h2>
+                    <form id="assignment-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">หัวข้อการบ้าน</label>
+                            <input type="text" id="assignment-title" placeholder="เช่น คณิตศาสตร์ บทที่ 1" required class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">กำหนดส่ง (Due Date & Time)</label>
+                            <input type="datetime-local" id="assignment-due" required class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-sm hover:shadow-indigo-200/50 flex items-center justify-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            ประกาศภาระงาน
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. แผงควบคุม IoT Simulator -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg text-white border border-slate-700 relative overflow-hidden">
+                    <!-- Decorate Background -->
+                    <div class="absolute -right-10 -top-10 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                    
+                    <h2 class="text-lg font-bold mb-2 text-emerald-400 flex items-center relative z-10">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        IoT Simulator
+                    </h2>
+                    <p class="text-xs text-slate-400 mb-5 relative z-10">จำลองเซ็นเซอร์ตรวจจับการหย่อนสมุดหน้าตู้</p>
+                    
+                    <div class="space-y-3 relative z-10">
+                        <!-- ปุ่มจำลองนักเรียน -->
+                        <button onclick="simulateIoTDrop('STD6901', 'นายสมชาย รักเรียน')" class="w-full bg-slate-700/50 hover:bg-emerald-600 text-white font-medium py-3 px-4 rounded-xl border border-slate-600 hover:border-emerald-500 transition-all duration-300 flex justify-between items-center group">
+                            <div class="flex flex-col text-left">
+                                <span class="text-xs text-slate-400 group-hover:text-emerald-100">STD6901</span>
+                                <span class="text-sm">สมชาย รักเรียน</span>
+                            </div>
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-black/30 px-3 py-1.5 rounded-full flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                หย่อนงาน
+                            </span>
+                        </button>
+                        
+                        <button onclick="simulateIoTDrop('STD6902', 'นางสาวสมศรี ขยันยิ่ง')" class="w-full bg-slate-700/50 hover:bg-emerald-600 text-white font-medium py-3 px-4 rounded-xl border border-slate-600 hover:border-emerald-500 transition-all duration-300 flex justify-between items-center group">
+                            <div class="flex flex-col text-left">
+                                <span class="text-xs text-slate-400 group-hover:text-emerald-100">STD6902</span>
+                                <span class="text-sm">สมศรี ขยันยิ่ง</span>
+                            </div>
+                            <span class="opacity-0 group-hover:opacity-100 transition-opacity text-xs bg-black/30 px-3 py-1.5 rounded-full flex items-center gap-1">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                                หย่อนงาน
+                            </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฝั่งขวา (Main Dashboard) กินพื้นที่ 8 คอลัมน์ -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- 1. Teacher Analytics -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-lg font-bold mb-6 text-slate-800 border-b pb-2 border-slate-100">Analytics Overview</h2>
+                    <div class="flex flex-col md:flex-row items-center justify-around gap-8">
+                        
+                        <!-- พื้นที่เรนเดอร์กราฟ -->
+                        <div class="w-full md:w-64 h-64 relative flex justify-center items-center">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+
+                        <!-- สถิติตัวเลข -->
+                        <div class="flex flex-col gap-4 w-full md:w-48">
+                            <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-5 rounded-2xl border border-green-100 text-center shadow-sm">
+                                <p class="text-sm text-green-600 font-semibold mb-1">ส่งตรงเวลา (On Time)</p>
+                                <p class="text-4xl font-black text-green-700 tracking-tight" id="stat-ontime">0</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-red-50 to-rose-50 p-5 rounded-2xl border border-red-100 text-center shadow-sm">
+                                <p class="text-sm text-red-600 font-semibold mb-1">ส่งล่าช้า (Late)</p>
+                                <p class="text-4xl font-black text-red-700 tracking-tight" id="stat-late">0</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- 2. ตารางสารสนเทศการส่งงาน -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4 border-b pb-4 border-slate-100">
+                        <h2 class="text-lg font-bold text-slate-800">Real-time Submissions Logs</h2>
+                        
+                        <!-- Advanced Search & Filter -->
+                        <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
+                                    <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                                </div>
+                                <input type="text" id="search-input" placeholder="ค้นหา รหัส/ชื่อ..." class="pl-9 pr-4 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-64 bg-slate-50 focus:bg-white transition">
+                            </div>
+                            
+                            <select id="filter-status" class="px-4 py-2 border border-gray-300 rounded-xl text-sm focus:ring-2 focus:ring-indigo-500 outline-none w-full sm:w-36 bg-slate-50 focus:bg-white font-medium cursor-pointer transition">
+                                <option value="all">ทั้งหมด (All)</option>
+                                <option value="ส่งแล้ว">ตรงเวลา</option>
+                                <option value="ส่งล่าช้า">ล่าช้า</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+                        <table class="w-full text-left text-sm text-slate-600 whitespace-nowrap">
+                            <thead class="bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4 border-b border-slate-200">รหัสนักเรียน</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">ชื่อ-สกุล</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">ภาระงานที่ส่ง</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">เวลาที่ตู้ได้รับ (IoT)</th>
+                                    <th class="px-6 py-4 border-b border-slate-200 text-center">สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body" class="divide-y divide-slate-100 bg-white">
+                                <!-- แถวข้อมูลจะถูกเรนเดอร์ผ่าน app.js -->
+                                <tr>
+                                    <td colspan="5" class="px-6 py-12 text-center text-slate-400">
+                                        <div class="flex flex-col items-center justify-center space-y-3">
+                                            <svg class="w-8 h-8 animate-spin text-indigo-500" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                                            <p>กำลังเชื่อมต่อฐานข้อมูล...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- โหลดไฟล์ JavaScript (ES6 Module) -->
+    <script type="module" src="app.js"></script>
+    
+    <!-- ผูกปุ่ม HTML ภายนอก Module เข้ากับ Window Object -->
+    <script>
+        window.simulateIoTDrop = function(studentId, studentName) {
+            console.log("Waiting for app.js to attach the function...");
+        };
+    </script>
+</body>
+</html>

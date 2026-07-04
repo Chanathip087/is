@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - Smart Homework Drop Box</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 font-sans text-slate-800 min-h-screen">
+    
+    <nav class="bg-slate-900 text-white p-4 shadow-lg flex justify-between items-center sticky top-0 z-50">
+        <h1 class="text-xl font-bold tracking-wider flex items-center gap-2">
+            👩‍🏫 Teacher Dashboard
+        </h1>
+        <div class="flex items-center gap-4">
+            <span class="text-sm text-emerald-400 font-medium">Real-time Connected</span>
+            <button onclick="window.logoutUser()" class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-lg text-sm font-medium transition">ออกจากระบบ</button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container mx-auto p-4 md:p-6 lg:p-8 max-w-7xl mt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- ฝั่งซ้าย (ฟอร์มสั่งการบ้าน) -->
+            <div class="lg:col-span-4 space-y-6">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                    <h2 class="text-lg font-bold mb-4 text-indigo-700 flex items-center border-b pb-2">
+                        สั่งการบ้านใหม่
+                    </h2>
+                    <form id="assignment-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">หัวข้อการบ้าน</label>
+                            <input type="text" id="assignment-title" required class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1">กำหนดส่ง</label>
+                            <input type="datetime-local" id="assignment-due" required class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition shadow-sm">
+                            ประกาศภาระงาน
+                        </button>
+                    </form>
+                </div>
+
+                <!-- สถิติตัวเลข -->
+                <div class="flex flex-row gap-4">
+                    <div class="bg-green-50 p-5 rounded-2xl border border-green-100 text-center w-full">
+                        <p class="text-sm text-green-600 font-semibold mb-1">ตรงเวลา</p>
+                        <p class="text-4xl font-black text-green-700" id="stat-ontime">0</p>
+                    </div>
+                    <div class="bg-red-50 p-5 rounded-2xl border border-red-100 text-center w-full">
+                        <p class="text-sm text-red-600 font-semibold mb-1">ล่าช้า</p>
+                        <p class="text-4xl font-black text-red-700" id="stat-late">0</p>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex justify-center">
+                    <div class="w-full h-64 relative flex justify-center items-center">
+                        <canvas id="statusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ฝั่งขวา (ตารางสถานะ) -->
+            <div class="lg:col-span-8">
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 h-full">
+                    <h2 class="text-lg font-bold mb-6 text-slate-800 border-b pb-4 border-slate-100">สรุปการส่งงานแบบเรียลไทม์</h2>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200 custom-scrollbar">
+                        <table class="w-full text-left text-sm text-slate-600 whitespace-nowrap">
+                            <thead class="bg-slate-50 text-slate-700 text-xs font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4 border-b border-slate-200">รหัส</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">ชื่อ-สกุล</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">งาน</th>
+                                    <th class="px-6 py-4 border-b border-slate-200">เวลา (IoT)</th>
+                                    <th class="px-6 py-4 border-b border-slate-200 text-center">สถานะ</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacher-table-body" class="divide-y divide-slate-100 bg-white">
+                                <!-- ข้อมูลจาก app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+        window.PAGE_TYPE = "teacher";
+    </script>
+</body>
+</html>

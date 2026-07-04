@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ลงทะเบียน - Smart Homework Drop Box</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-100 font-sans flex items-center justify-center min-h-screen">
+    
+    <div class="bg-white p-8 rounded-2xl shadow-lg w-full max-w-md border border-slate-200">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl font-bold text-slate-800 flex justify-center items-center gap-2">
+                📝 ลงทะเบียนผู้ใช้ใหม่
+            </h1>
+            <p class="text-slate-500 mt-2 text-sm">สร้างบัญชีเพื่อเข้าใช้งานระบบตู้รับการบ้าน</p>
+        </div>
+
+        <form id="signup-form" class="space-y-5">
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">ชื่อ-นามสกุล</label>
+                <input type="text" id="signup-name" required placeholder="นายสมชาย รักเรียน" class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">อีเมล (Email)</label>
+                <input type="email" id="signup-email" required placeholder="example@school.ac.th" class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">รหัสผ่าน (Password)</label>
+                <input type="password" id="signup-password" required placeholder="ตั้งรหัสผ่านอย่างน้อย 6 ตัวอักษร" minlength="6" class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-1">สถานะผู้ใช้งาน (Role)</label>
+                <select id="signup-role" required class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-indigo-500 outline-none transition bg-slate-50 focus:bg-white text-sm cursor-pointer">
+                    <option value="student">นักเรียน (Student)</option>
+                    <option value="teacher">คุณครู (Teacher)</option>
+                    <option value="admin">ผู้ดูแลระบบ (Admin)</option>
+                </select>
+            </div>
+            
+            <div id="signup-error" class="hidden bg-red-50 text-red-600 text-sm p-3 rounded-lg border border-red-200 text-center">
+                เกิดข้อผิดพลาดในการลงทะเบียน
+            </div>
+
+            <button type="submit" id="signup-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 rounded-xl transition shadow-sm flex justify-center items-center gap-2">
+                <span>สมัครสมาชิก</span>
+            </button>
+        </form>
+
+        <div class="mt-6 text-center text-sm text-slate-600">
+            มีบัญชีผู้ใช้งานอยู่แล้ว? <a href="login.html" class="text-indigo-600 hover:underline font-semibold">เข้าสู่ระบบที่นี่</a>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+    <script>
+        window.PAGE_TYPE = "signup";
+    </script>
+</body>
+</html>
